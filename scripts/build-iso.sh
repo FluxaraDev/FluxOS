@@ -7,6 +7,9 @@ bash scripts/unpack-assets.sh
 df -h .
 SUDO=""
 [ "$(id -u)" -ne 0 ] && SUDO=sudo
+# GitHub API pushes drop the exec bit; lb only runs auto/config if +x.
+# Without it lb silently uses defaults (main-only) and firmware pkgs vanish.
+chmod +x auto/config
 $SUDO lb config
 $SUDO lb build
 ls -lh ./*.iso
