@@ -12,10 +12,10 @@ class H(BaseHTTPRequestHandler):
         tail = ""
         if LOG.exists():
             tail = "\n".join(LOG.read_text(errors="replace").splitlines()[-60:])
-        body = f"""<!doctype html><meta http-equiv=refresh content=5>
+        body = f"""<!doctype html><meta charset=utf-8><meta http-equiv=refresh content=5>
 <title>FluxDev OS building</title>
 <body style="background:#1C0B26;color:#E0A8F8;font-family:monospace;padding:24px">
-<h1 style="color:#FF4DFF">FluxDev OS is building…</h1>
+<h1 style="color:#FF4DFF">FluxDev OS is building...</h1>
 <p>ISO build in progress. This page refreshes every 5s; when the VM
 viewer takes over this port, you'll get the desktop instead.</p>
 <pre style="white-space:pre-wrap">{html.escape(tail)}</pre></body>"""
