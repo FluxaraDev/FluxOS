@@ -1,33 +1,16 @@
 {
-  "customizations": {
-    "vscode": {
-      "extensions": []
-    }
-  },
-  "forwardPorts": [
-    6080,
-    8006
-  ],
-  "image": "debian:trixie",
   "name": "FluxDev OS build + KVM test",
+  "image": "mcr.microsoft.com/devcontainers/base:debian",
+  "runArgs": ["--privileged"],
+  "forwardPorts": [6080, 8006],
   "portsAttributes": {
-    "6080": {
-      "label": "FluxDev VM (noVNC)",
-      "onAutoForward": "notify"
-    },
-    "8006": {
-      "label": "FluxDev VM (qemus/qemu viewer)",
-      "onAutoForward": "notify"
-    }
+    "6080": { "label": "FluxDev VM (noVNC)", "onAutoForward": "notify" },
+    "8006": { "label": "FluxDev VM (qemus/qemu viewer)", "onAutoForward": "notify" }
   },
-  "postCreateCommand": "bash scripts/setup-codespace.sh && bash scripts/unpack-assets.sh",
-  "remoteUser": "root",
-  "runArgs": [
-    "--privileged",
-    "--device=/dev/kvm"
-  ],
   "features": {
     "ghcr.io/devcontainers/features/docker-in-docker:2": {}
   },
-  "postStartCommand": "nohup bash scripts/autostart.sh >/tmp/fluxdev-autostart.log 2>&1 & echo FluxDev autostart running - viewer on port 8006 when ISO ready"
+  "postCreateCommand": "bash scripts/setup-codespace.sh && bash scripts/unpack-assets.sh",
+  "postStartCommand": "nohup bash scripts/autostart.sh >/tmp/fluxdev-autostart.log 2>&1 & echo FluxDev autostart running - viewer on port 8006 when ISO ready",
+  "customizations": { "vscode": { "extensions": [] } }
 }
