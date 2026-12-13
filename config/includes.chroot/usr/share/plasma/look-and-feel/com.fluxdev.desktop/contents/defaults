@@ -1,0 +1,12 @@
+[kdeglobals][General]
+ColorScheme=FluxDev
+
+[kdeglobals][Icons]
+Theme=breeze-dark
+
+[kcminputrc][Mouse]
+cursorTheme=FluxDev
+cursorSize=48
+
+[plasmarc][Theme]
+name=FluxDev

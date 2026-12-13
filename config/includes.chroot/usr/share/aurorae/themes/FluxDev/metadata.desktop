@@ -1,0 +1,10 @@
+[Desktop Entry]
+Name=FluxDev
+Comment=FluxDev purple glass window decoration
+X-KDE-PluginInfo-Author=FluxDev
+X-KDE-PluginInfo-Name=FluxDev
+X-KDE-PluginInfo-Version=0.1
+X-KDE-PluginInfo-License=GPL-2.0-or-later
+X-KDE-PluginInfo-Category=Aurorae
+Type=Service
+X-KDE-ServiceTypes=KWin/Decoration

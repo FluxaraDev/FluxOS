@@ -1,0 +1,5 @@
+[Default Applications]
+application/vnd.debian.binary-package=org.kde.discover.desktop
+x-scheme-handler/http=firefox-esr.desktop
+x-scheme-handler/https=firefox-esr.desktop
+text/html=firefox-esr.desktop

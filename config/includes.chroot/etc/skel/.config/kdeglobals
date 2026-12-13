@@ -1,0 +1,11 @@
+[General]
+ColorScheme=FluxDev
+Name=FluxDev
+
+[KDE]
+LookAndFeelPackage=com.fluxdev.desktop
+AnimationDurationFactor=1.4
+SingleClick=false
+
+[Icons]
+Theme=breeze-dark

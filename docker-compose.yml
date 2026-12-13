@@ -1,0 +1,23 @@
+# FluxDev OS in QEMU-in-Docker (qemus/qemu, image qemux/qemu).
+# Custom ISO: build first (scripts/build-iso.sh), the ISO lands in the
+# repo root and is bound in as /boot.iso. Web viewer on port 8006.
+services:
+  qemu:
+    image: qemux/qemu
+    container_name: fluxdev-qemu
+    environment:
+      RAM_SIZE: "4G"
+      CPU_CORES: "4"
+      DISK_SIZE: "32G"
+    devices:
+      - /dev/kvm
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - 8006:8006
+    volumes:
+      - ./qemu-storage:/storage
+      - ./fluxdev-debian-amd64.iso:/boot.iso
+    restart: "no"
+    stop_grace_period: 2m

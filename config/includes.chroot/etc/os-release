@@ -1,0 +1,9 @@
+PRETTY_NAME="FluxDev OS (Debian 13)"
+NAME="FluxDev OS"
+VERSION_ID="13"
+VERSION="13 (trixie)"
+VERSION_CODENAME=trixie
+ID=debian
+HOME_URL="https://www.debian.org/"
+SUPPORT_URL="https://www.debian.org/support"
+BUG_REPORT_URL="https://bugs.debian.org/"

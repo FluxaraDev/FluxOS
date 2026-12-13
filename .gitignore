@@ -1,0 +1,11 @@
+*.iso
+qemu-storage/
+chroot/
+binary/
+cache/
+.build/
+config/includes.chroot/usr/share/icons/FluxDev/cursors/
+config/includes.chroot/usr/share/wallpapers/fluxdev/*.webp
+config/includes.chroot/usr/share/wallpapers/fluxdev/*.png
+config/includes.chroot/usr/share/sounds/fluxdev/*.mp3
+config/includes.chroot/usr/share/fluxdev/logo.png

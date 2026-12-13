@@ -1,0 +1,29 @@
+/* FluxDev GTK overrides — purple glass for non-KDE apps */
+@define-color theme_bg_color #1C0B26;
+@define-color theme_fg_color #F0E6FF;
+@define-color theme_base_color #180928;
+@define-color theme_text_color #F0E6FF;
+@define-color theme_selected_bg_color #7D22A8;
+@define-color theme_selected_fg_color #FFFFFF;
+@define-color insensitive_bg_color #2A144A;
+@define-color insensitive_fg_color #A082C8;
+@define-color borders #402880;
+@define-color unfocused_borders #2A144A;
+
+window, .background { background-color: #1C0B26; color: #F0E6FF; }
+headerbar { background-image: linear-gradient(to right, #1C0B26, #402880, #7D22A8); color: #F0E6FF; border-bottom: 2px solid #FF4DFF; }
+button { background-image: linear-gradient(to right, #2A144A, #402880); color: #F0E6FF; border: 1px solid #A800F8; border-radius: 16px; transition: all 300ms cubic-bezier(0.22, 1, 0.36, 1); }
+button:hover { background-image: linear-gradient(to right, #7D22A8, #D81FD8); }
+entry { background-color: #180928; color: #F0E6FF; border: 1px solid #402880; border-radius: 16px; }
+entry:focus { border-color: #FF4DFF; }
+selection, *:selected { background-color: #7D22A8; color: #FFFFFF; }
+scrollbar slider { background-color: #A800F8; border-radius: 8px; min-width: 8px; min-height: 8px; }
+scrollbar slider:hover { background-color: #FF4DFF; }
+
+/* Hover zoom + bounce everywhere */
+button:hover, .button:hover { transform: scale(1.06); }
+button:active, .button:active { transform: scale(0.94); transition-duration: 90ms; }
+row:hover, list row:hover { transform: scale(1.015); background-color: #402880; transition: all 260ms cubic-bezier(0.34, 1.8, 0.64, 1); }
+iconview:hover, flowboxchild:hover { transform: scale(1.08); transition: all 300ms cubic-bezier(0.34, 1.8, 0.64, 1); }
+tab:hover { transform: scale(1.05) translateY(-2px); transition: all 280ms cubic-bezier(0.34, 1.8, 0.64, 1); }
+menuitem:hover, modelbutton:hover { transform: scale(1.03) translateX(4px); background-color: #7D22A8; transition: all 240ms cubic-bezier(0.34, 1.8, 0.64, 1); }

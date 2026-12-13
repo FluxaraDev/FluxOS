@@ -1,0 +1,17 @@
+[SddmGreeterTheme]
+Name=FluxDev
+Description=FluxDev OS login — purple glass, heavy lerp
+Author=FluxDev
+Copyright=FluxDev
+License=GPL-2.0-or-later
+Type=sddm-theme
+Version=0.1
+Website=
+Screenshot=
+MainScript=Main.qml
+ConfigFile=theme.conf
+TranslationsDirectory=translations
+Email=
+Theme-Id=fluxdev
+Theme-API=2.0
+QtVersion=6
