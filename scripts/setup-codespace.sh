@@ -1,8 +1,10 @@
 #!/bin/sh
 # Runs once when the Codespace is created.
 set -e
-apt-get update
-apt-get install -y \
+SUDO=""
+[ "$(id -u)" -ne 0 ] && SUDO=sudo
+$SUDO apt-get update
+$SUDO apt-get install -y \
   live-build ca-certificates \
   qemu-system-x86 qemu-utils ovmf \
   novnc websockify socat python3-pil \

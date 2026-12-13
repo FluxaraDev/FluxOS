@@ -5,8 +5,10 @@ set -e
 cd "$(dirname "$0")/.."
 bash scripts/unpack-assets.sh
 df -h .
-lb config
-lb build
+SUDO=""
+[ "$(id -u)" -ne 0 ] && SUDO=sudo
+$SUDO lb config
+$SUDO lb build
 ls -lh ./*.iso
 sha256sum ./*.iso
 echo "ISO built. Next: bash scripts/run-vm.sh"
