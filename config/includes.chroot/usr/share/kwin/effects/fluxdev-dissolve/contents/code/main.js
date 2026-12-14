@@ -1,5 +1,5 @@
 // FluxDev Dissolve — windows turn to purple particles and fade out on
-// close, assemble with a bouncy zoom on open. UNTESTED until VM boot.
+// close, assemble from particles on open. UNTESTED until VM boot.
 // Structure follows the KWin scripted shader-effect pattern
 // (Burn-My-Windows / KWin test effect, GPL-3.0).
 "use strict";
@@ -90,9 +90,9 @@ class FluxDevDissolve {
                     to: 1.0
                 },
                 {
-                    // Bouncy zoom-in: overshoots past 1.0 then settles.
+                    // Smooth zoom-in, no bounce (bounce is resize/taskbar only).
                     type: Effect.Scale,
-                    curve: QEasingCurve.OutBack,
+                    curve: QEasingCurve.OutCubic,
                     from: { value1: 0.90, value2: 0.90 },
                     to: { value1: 1.0, value2: 1.0 }
                 },

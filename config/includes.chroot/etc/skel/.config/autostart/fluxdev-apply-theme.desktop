@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=FluxDev Theme Apply
+Exec=/usr/local/bin/fluxdev-apply-theme
+X-KDE-autostart-phase=1
+OnlyShowIn=KDE;
+NoDisplay=true

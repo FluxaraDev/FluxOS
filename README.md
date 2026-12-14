@@ -1,7 +1,7 @@
-# FluxDev OS — Debian respin (scaffold, UNTESTED)
+# FluxDev OS — Debian respin (built 2026-12-14, boot verdict: broken theme, fixing)
 
 Tier-1 respin: Debian 13 (trixie) underneath, FluxDev desktop/UI on top.
-Nothing here has been built or boot-tested yet. First build = VM/QEMU only,
+First ISO built via Actions 2026-12-14 and booted in qemus/qemu: KDE live desktop reached, but GRUB was stock Debian, live cursor/wallpaper/theme did not apply, panel tiled. Fixes in tree, NOT boot-tested yet. First build = VM/QEMU only,
 never bare-metal first.
 
 ## Sans's spec (2026-12-13, verbatim pieces)
@@ -38,9 +38,8 @@ never bare-metal first.
      replaces stock fade/scale/glide
    - **Aurorae window decoration**: purple glass gradient frame, neon rim,
      round pill buttons that grow on hover / shrink on press
-   - **Hover zoom/bounce everywhere**: GTK buttons/rows/icons/tabs/menus
-     scale up with overshoot easing, clock widget zooms 1.18x on hover,
-     login button bounces, highlight-window + cover-switch zoom enabled
+   - Bounce only on resizing/taskbar (Sans 2026-12-14): no hover bounce,
+     no bouncing launch icon (klaunchrc off), no Fredoka One (Noto Sans)
 4. Build host — Debian (live-build on Ubuntu is an old fork that behaves
    differently). Routes, best first:
    - GitHub Actions: `.github/workflows/build-iso.yml` (privileged

@@ -1,0 +1,25 @@
+#!/bin/sh
+# Binary stage: brand bootloader menus FluxDev (was stock Debian).
+set -e
+for f in binary/boot/grub/*.cfg binary/isolinux/*.cfg binary/syslinux/*.cfg; do
+  [ -f "$f" ] || continue
+  sed -i \
+    -e 's/Debian GNU\/Linux 13 (trixie)/FluxDev OS/g' \
+    -e 's/Debian GNU\/Linux/FluxDev OS/g' \
+    -e 's/Live system (amd64 fail-safe mode)/FluxDev OS (fail-safe)/g' \
+    -e 's/Live system (amd64)/FluxDev OS (live)/g' \
+    -e 's/Live system/FluxDev OS (live)/g' "$f" || true
+done
+# GRUB colors + splash if generated
+if [ -f binary/boot/grub/grub.cfg ]; then
+  cat >> binary/boot/grub/grub.cfg <<'EOF'
+set menu_color_normal=light-magenta/black
+set menu_color_highlight=white/magenta
+set color_normal=light-magenta/black
+set color_highlight=white/magenta
+EOF
+fi
+for d in binary/boot/grub binary/isolinux; do
+  [ -d "$d" ] && [ -f config/includes.binary/boot/grub/splash.png ] && cp -f config/includes.binary/boot/grub/splash.png "$d/splash.png" || true
+done
+echo "FluxDev bootloader branding applied"

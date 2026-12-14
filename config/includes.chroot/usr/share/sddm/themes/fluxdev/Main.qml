@@ -35,7 +35,7 @@ Rectangle {
         opacity: 0
         scale: 0.96
         Behavior on opacity { NumberAnimation { duration: 900; easing.type: Easing.OutCubic } }
-        Behavior on scale { NumberAnimation { duration: 900; easing.type: Easing.OutBack } }
+        Behavior on scale { NumberAnimation { duration: 900; easing.type: Easing.OutCubic } }
         Component.onCompleted: { opacity = 1; scale = 1 }
 
         Image {
@@ -126,7 +126,7 @@ Rectangle {
                 verticalAlignment: Text.AlignVCenter
             }
             scale: hovered ? 1.06 : 1.0
-            Behavior on scale { NumberAnimation { duration: 380; easing.type: Easing.OutBack; easing.overshoot: 2.4 } }
+            Behavior on scale { NumberAnimation { duration: 380; easing.type: Easing.OutCubic; easing.overshoot: 2.4 } }
             onClicked: sddm.login(userField.text, passwordField.text, root.sessionIndex)
         }
 

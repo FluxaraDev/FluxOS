@@ -12,7 +12,8 @@ SUDO=""
 [ "$(id -u)" -ne 0 ] && SUDO=sudo
 # GitHub API pushes drop the exec bit; lb only runs auto/config if +x.
 # Without it lb silently uses defaults (main-only) and firmware pkgs vanish.
-chmod +x auto/config
+chmod +x auto/config config/hooks/live/*.binary config/includes.chroot/lib/live/config/9999-fluxdev-theme config/includes.chroot/usr/local/bin/fluxdev-apply-theme 2>/dev/null || true
+python3 scripts/make-grub-splash.py || echo "splash generation skipped"
 # Stale generated config blocks new defaults (man lb_config): remove
 # generated files only, keep our package-lists/includes.chroot.
 $SUDO rm -f config/binary config/bootstrap config/chroot config/common config/source

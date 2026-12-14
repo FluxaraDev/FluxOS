@@ -1,0 +1,18 @@
+#!/bin/sh
+# live-config runs at boot; 0030-user-setup creates the live user.
+# Seed that home from /etc/skel so cursor/theme/wallpaper configs land
+# in the LIVE session (installer got them via skel, live desktop did not).
+set -e
+for home in /home/*; do
+  [ -d "$home" ] || continue
+  user=$(basename "$home")
+  cp -rn /etc/skel/. "$home"/ 2>/dev/null || true
+  # force our configs even if Plasma/live-config already wrote defaults
+  cp -rf /etc/skel/.config "$home"/ 2>/dev/null || true
+  cp -f /etc/skel/.Xresources "$home"/ 2>/dev/null || true
+  rm -f "$home/.config/fluxdev-applied"
+  chown -R "$user:$user" "$home/.config" "$home/.Xresources" 2>/dev/null || true
+done
+# system-wide cursor default for SDDM/root/GTK
+mkdir -p /usr/share/icons/default
+printf '[Icon Theme]\nName=Default\nInherits=FluxDev\n' > /usr/share/icons/default/index.theme

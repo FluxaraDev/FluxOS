@@ -1,5 +1,10 @@
 [kdeglobals][General]
 ColorScheme=FluxDev
+font=Noto Sans,10,-1,5,50,0,0,0,0,0
+
+[kdeglobals][KDE]
+LookAndFeelPackage=com.fluxdev.desktop
+AnimationDurationFactor=1.4
 
 [kdeglobals][Icons]
 Theme=breeze-dark
@@ -10,3 +15,13 @@ cursorSize=48
 
 [plasmarc][Theme]
 name=FluxDev
+
+[ksplashrc][KSplash]
+Theme=com.fluxdev.desktop
+
+[kwinrc][Plugins]
+fluxdev-dissolveEnabled=true
+magiclampEnabled=true
+wobblywindowsEnabled=true
+blurEnabled=true
+translucencyEnabled=true

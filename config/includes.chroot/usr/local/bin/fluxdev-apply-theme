@@ -1,0 +1,28 @@
+#!/bin/sh
+# Apply FluxDev theme in the running session. Skel alone did NOT reach
+# the live desktop (live user home is created by live-config, Plasma
+# first-run generates its own appletsrc, look-and-feel is never applied
+# just by naming it in kdeglobals). Run once per user, then stamp.
+set -u
+STAMP="$HOME/.config/fluxdev-applied"
+[ -f "$STAMP" ] && exit 0
+export XCURSOR_THEME=FluxDev XCURSOR_SIZE=48
+# Cursor everywhere: KDE, GTK, X11 fallback
+kwriteconfig6 --file kcminputrc --group Mouse --key cursorTheme FluxDev 2>/dev/null || true
+kwriteconfig6 --file kcminputrc --group Mouse --key cursorSize 48 2>/dev/null || true
+plasma-apply-cursortheme FluxDev 2>/dev/null || true
+command -v xrdb >/dev/null && xrdb -merge "$HOME/.Xresources" 2>/dev/null || true
+# Theme layers
+plasma-apply-lookandfeel -a com.fluxdev.desktop --resetLayout 2>/dev/null || plasma-apply-lookandfeel -a com.fluxdev.desktop 2>/dev/null || true
+plasma-apply-desktoptheme FluxDev 2>/dev/null || true
+plasma-apply-colorscheme FluxDev 2>/dev/null || true
+# Animated wallpaper (180-frame WebP of Sans sway+260 stars GIF; Plasma animates WebP/GIF natively)
+plasma-apply-wallpaperimage /usr/share/wallpapers/fluxdev/fluxdev-wallpaper-animated.webp 2>/dev/null || true
+# Effects: particle dissolve close/open, magic lamp, wobble; no launch bounce
+for e in fluxdev-dissolve magiclamp wobblywindows blur translucency; do
+  kwriteconfig6 --file kwinrc --group Plugins --key "${e}Enabled" true 2>/dev/null || true
+done
+kwriteconfig6 --file klaunchrc --group BusyCursorSettings --key Bouncing false 2>/dev/null || true
+kwriteconfig6 --file klaunchrc --group FeedbackStyle --key TaskbarButton false 2>/dev/null || true
+qdbus6 org.kde.KWin /KWin reconfigure 2>/dev/null || qdbus org.kde.KWin /KWin reconfigure 2>/dev/null || true
+mkdir -p "$HOME/.config"; touch "$STAMP"

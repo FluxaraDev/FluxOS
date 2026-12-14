@@ -11,8 +11,8 @@ glideEnabled=false
 scaleEnabled=false
 fadeEnabled=false
 translucencyEnabled=true
-kwin4_effect_translucencyEnabled=true
 squashEnabled=false
+kwin4_effect_translucencyEnabled=true
 
 [Effect-blur]
 BlurStrength=8
@@ -26,6 +26,7 @@ Duration=850
 
 [Compositing]
 AnimationSpeed=3
+OpenGLIsUnsafe=false
 
 [org.kde.kdecoration2]
 library=org.kde.kwin.aurorae
