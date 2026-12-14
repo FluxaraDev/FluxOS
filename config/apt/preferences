@@ -1,0 +1,3 @@
+Package: sse3-support
+Pin: version 999
+Pin-Priority: 1001
